@@ -1,0 +1,55 @@
+# ============================================
+#  网站基本设定 — 改这里就好
+# ============================================
+title: 冲刺 SPM 2026 By Vv
+tagline: SPM 温习笔记 · 免费预览
+description: >-
+  SPM 各科温习笔记,重点整理 + 考点提示。
+  完整版 PDF 在 VIP Telegram 群。
+author: Vv
+
+# 你的链接(⚠ 全部要换成自己的)
+telegram_free: https://t.me/REPLACE_ME
+telegram_vip: https://t.me/REPLACE_ME
+instagram: https://instagram.com/vivianstudysmart
+vip_price: RM XX
+
+# ============================================
+#  Theme
+# ============================================
+theme: minima
+lang: zh-Hans
+
+minima:
+  skin: classic
+
+# 导航栏要显示的页面
+header_pages:
+  - notes.md
+  - about.md
+
+# ============================================
+#  Collections — 笔记放 _notes/ 文件夹
+# ============================================
+collections:
+  notes:
+    output: true
+    permalink: /notes/:name/
+
+# _notes/ 里的文件自动套用 note layout,不用每篇写
+defaults:
+  - scope:
+      path: ""
+      type: notes
+    values:
+      layout: note
+
+# ============================================
+plugins:
+  - jekyll-feed
+  - jekyll-seo-tag
+
+exclude:
+  - README.md
+  - Gemfile
+  - Gemfile.lock

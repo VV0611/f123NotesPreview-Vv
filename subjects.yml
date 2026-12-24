@@ -1,0 +1,48 @@
+# ============================================
+#  科目清单 — 加科目/改名字只要改这里
+#  id 要跟笔记 front matter 的 subject 对上
+# ============================================
+- id: bm
+  name: Bahasa Melayu
+  name_zh: 国文
+  emoji: 🇲🇾
+
+- id: bi
+  name: English
+  name_zh: 英文
+  emoji: 📘
+
+- id: sejarah
+  name: Sejarah
+  name_zh: 历史
+  emoji: 📜
+
+- id: matematik
+  name: Mathematics
+  name_zh: 数学
+  emoji: 🔢
+
+- id: addmaths
+  name: Additional Mathematics
+  name_zh: 高数
+  emoji: 📐
+
+- id: physics
+  name: Physics
+  name_zh: 物理
+  emoji: ⚛️
+
+- id: chemistry
+  name: Chemistry
+  name_zh: 化学
+  emoji: 🧪
+
+- id: biology
+  name: Biology
+  name_zh: 生物
+  emoji: 🧬
+
+- id: chinese
+  name: Bahasa Cina
+  name_zh: 华文
+  emoji: 🀄

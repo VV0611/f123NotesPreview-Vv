@@ -1,0 +1,29 @@
+---
+layout: default
+---
+{%- assign subj = site.data.subjects | where: "id", page.subject | first -%}
+
+<article class="note">
+
+  <p class="note-breadcrumb">
+    <a href="{{ '/notes/' | relative_url }}">全部笔记</a>
+    {%- if subj %} / {{ subj.emoji }} {{ subj.name }} ({{ subj.name_zh }}){%- endif -%}
+  </p>
+
+  <h1 class="note-title">{{ page.title }}</h1>
+
+  <p class="note-meta">
+    {%- if page.chapter %}Bab {{ page.chapter }}{%- endif -%}
+    {%- if page.preview %} · <span class="tag tag-free">免费预览</span>
+    {%- else %} · <span class="tag tag-vip">VIP 完整版</span>{%- endif -%}
+  </p>
+
+  <div class="note-body">
+    {{ content }}
+  </div>
+
+  {%- if page.preview %}
+    {% include cta.html %}
+  {%- endif %}
+
+</article>
