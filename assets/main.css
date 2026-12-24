@@ -1,0 +1,280 @@
+/* ============================================================
+   冲刺 F3 2027 — 配色与版式跟「Form 3 学习矩阵笔记站」同一套
+   ============================================================ */
+:root{
+  color-scheme:light dark;
+  --bg:light-dark(#ffffff,#0b1233);
+  --soft:light-dark(#eef2ff,#131c48);
+  --panel:light-dark(#f6f7fb,#121a45);
+  --card:light-dark(#ffffff,#18235a);
+  --ink:light-dark(#111633,#eef1ff);
+  --mut:light-dark(#4d5578,#aab3dc);
+  --line:light-dark(#dde3f7,#26326e);
+  --blue:#2747d6;
+  --deep:light-dark(#1a2fa3,#0f1a5c);
+  --sun:#ffd23f;--sunink:#2a2100;
+  --edge:light-dark(#c9cfe6,#6c78b8);
+  --okbg:light-dark(#e2f5e9,#123a2a);--okink:light-dark(#12633a,#8fe3b4);
+  --nobg:light-dark(#fde8e8,#451a24);--noink:light-dark(#a11d2a,#ffb0b7);
+  --tip:light-dark(#fff6d6,#3a3210);
+  --warn:light-dark(#ffe9e9,#3d1a22);
+  --idea:light-dark(#e8f1ff,#16264f);
+  --r:18px;
+  --c:#2747d6;--cd:#1a2fa3;
+}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:76px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);
+  font:16px/1.8 "Plus Jakarta Sans","Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif;
+  overflow-x:clip;-webkit-font-smoothing:antialiased}
+h1,h2,h3{margin:0;line-height:1.2;font-weight:800}
+p{margin:0}
+a{color:inherit}
+img{max-width:100%}
+:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+
+.wrap{max-width:1000px;margin:0 auto;padding:0 max(5vw,16px)}
+section{padding:clamp(40px,6vw,72px) 0}
+.lab{display:inline-block;font-size:14px;font-weight:700;color:var(--blue);margin-bottom:8px}
+.sub-lead{color:var(--mut);margin-top:10px;max-width:60ch}
+
+/* ---------- 按钮 ---------- */
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;
+  padding:0 24px;border-radius:999px;font-weight:800;font-size:16px;
+  text-decoration:none;border:0;cursor:pointer;font-family:inherit;
+  transition:transform .15s,filter .15s}
+.btn:hover{filter:brightness(1.06);transform:translateY(-1px)}
+.btn-sun{background:var(--sun);color:var(--sunink)}
+.btn-ghost{background:rgba(255,255,255,.12);color:#fff;box-shadow:inset 0 0 0 2px rgba(255,255,255,.5)}
+
+/* ---------- nav ---------- */
+nav{position:sticky;top:0;z-index:30;background:var(--deep);color:#fff}
+nav .in{display:flex;align-items:center;gap:14px;height:60px;
+  max-width:1000px;margin:0 auto;padding:0 max(5vw,16px)}
+nav .home{font-weight:800;text-decoration:none;font-size:15px;white-space:nowrap}
+nav .home b{color:var(--sun)}
+nav .sp{flex:1}
+.navlinks{display:flex;gap:18px;font-size:15px;align-items:center}
+.navlinks a{text-decoration:none;opacity:.88}
+.navlinks a:hover{opacity:1}
+.navcta{background:var(--sun);color:var(--sunink);opacity:1!important;
+  padding:7px 16px;border-radius:999px;font-weight:800}
+@media(max-width:560px){.navlinks a:not(.navcta){display:none}}
+
+/* ---------- hero ---------- */
+.hero{background:linear-gradient(160deg,var(--deep),var(--blue));color:#fff;
+  padding:clamp(36px,6vw,72px) 0 clamp(40px,6vw,80px)}
+.hero .in{max-width:1000px;margin:0 auto;padding:0 max(5vw,16px)}
+.pill{display:inline-block;background:var(--sun);color:var(--sunink);
+  font-weight:800;font-size:14px;border-radius:999px;padding:4px 14px}
+.hero h1{font-size:clamp(30px,5.2vw,50px);line-height:1.1;margin:18px 0}
+.hero .lead{font-size:17px;opacity:.92;max-width:54ch}
+.cta-row{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
+.hero .warn{margin-top:20px;font-size:14px;opacity:.8}
+
+/* ---------- 科目卡 ---------- */
+.subs{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));
+  gap:16px;margin-top:28px}
+.sub{display:flex;flex-direction:column;text-decoration:none;border-radius:var(--r);
+  overflow:hidden;background:var(--card);
+  box-shadow:0 1px 0 var(--line),0 10px 30px -18px rgba(20,30,90,.35);
+  transition:transform .15s}
+a.sub:hover{transform:translateY(-4px)}
+.sub .top{background:var(--c);color:#fff;padding:22px 20px 18px;display:block}
+.sub .en{display:block;font-size:20px;font-weight:800}
+.sub .zh{display:block;font-size:15px;opacity:.92}
+.sub .meta{padding:14px 20px 18px;display:flex;flex-wrap:wrap;gap:8px}
+.sub-soon{opacity:.55}
+.tag{border-radius:999px;padding:3px 11px;font-size:13px;background:var(--soft);
+  color:var(--mut);font-weight:600}
+.tag.live{background:var(--c);color:#fff}
+
+/* ---------- 方案对比 ---------- */
+.plans{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:28px}
+@media(max-width:680px){.plans{grid-template-columns:1fr}}
+.plan{border-radius:var(--r);padding:28px;background:var(--soft)}
+.plan.hi{background:var(--blue);color:#fff}
+.plan h3{font-size:22px}
+.plan .price{font-size:15px;opacity:.82;margin:4px 0 18px}
+.plan ul{margin:0;padding:0;list-style:none}
+.plan li{padding:8px 0 8px 30px;position:relative}
+.plan li::before{content:"✓";position:absolute;left:0;top:8px;width:20px;height:20px;
+  border-radius:50%;background:var(--blue);color:#fff;font-size:12px;font-weight:800;
+  display:grid;place-items:center}
+.plan.hi li::before{background:var(--sun);color:var(--sunink)}
+.plan .btn{margin-top:22px}
+
+/* ---------- band(章节页 / 列表页头) ---------- */
+.band{background:var(--c,var(--deep));color:#fff}
+.band.band-plain{background:linear-gradient(160deg,var(--deep),var(--blue))}
+.band .in{max-width:1000px;margin:0 auto;padding:26px max(5vw,16px) 24px;
+  display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:14px}
+.band h1{font-size:clamp(24px,4vw,38px);line-height:1.15}
+.band p{margin:6px 0 0;opacity:.92;font-size:15px}
+.band .crumb{font-size:14px;opacity:.9;margin:0 0 8px}
+.band .crumb a{color:#fff}
+.freetag{background:var(--sun);color:var(--sunink);font-weight:800;font-size:13px;
+  border-radius:999px;padding:5px 14px;white-space:nowrap}
+
+/* ---------- 笔记列表页 ---------- */
+.subject-block{padding:clamp(28px,4vw,44px) 0;border-bottom:1px solid var(--line);scroll-margin-top:76px}
+.subject-block:last-of-type{border-bottom:0}
+.subject-block h2{font-size:24px;display:flex;align-items:center;gap:12px}
+.subject-block h2 small{font-size:16px;color:var(--mut);font-weight:600}
+.dot{width:14px;height:14px;border-radius:50%;background:var(--c);flex:none}
+.tingkatan{font-size:15px;color:var(--mut);margin:22px 0 8px;font-weight:700}
+.chapters{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.chapters a{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;
+  gap:10px;padding:14px 18px;border:1px solid var(--line);border-radius:14px;
+  text-decoration:none;transition:border-color .15s,transform .15s}
+.chapters a:hover{border-color:var(--c);transform:translateX(3px)}
+.chapters .ct{font-weight:700}
+.chapters .cm{font-size:13px;color:var(--mut)}
+.soon{color:var(--mut);margin-top:10px}
+
+/* ---------- 章节页版面 ---------- */
+.layout{max-width:1000px;margin:0 auto;padding:0 max(5vw,16px)}
+.layout .col{padding:22px 0 40px}
+.tabs{display:flex;gap:6px;padding:4px;border-radius:16px;background:var(--panel);margin-bottom:26px}
+.tabs .tab{flex:1;min-height:48px;border:0;border-radius:12px;background:none;color:var(--ink);
+  font-family:inherit;font-weight:800;font-size:15px;cursor:pointer}
+.tabs .tab[aria-pressed=true]{background:var(--c);color:#fff}
+.tabs .n{display:inline-block;background:rgba(0,0,0,.14);border-radius:999px;
+  padding:1px 8px;font-size:13px;margin-left:4px}
+
+/* ---------- 笔记正文(照原版 #doc) ---------- */
+.note-body{font-size:16px;line-height:1.8}
+.note-body h2{font-size:24px;line-height:1.25;margin:44px 0 12px;padding-top:12px;
+  border-top:3px solid var(--c)}
+.note-body h3{font-size:19px;margin:28px 0 8px;color:var(--cd)}
+.note-body p{margin:10px 0}
+.note-body ul,.note-body ol{padding-left:22px;margin:8px 0}
+.note-body li{margin:4px 0}
+.note-body strong{font-weight:800}
+.note-body hr{border:0;margin:28px 0}
+.note-body code{background:var(--panel);padding:2px 6px;border-radius:6px;font-size:.92em}
+.note-body blockquote{margin:14px 0;padding:10px 16px;border-radius:12px;
+  background:var(--panel);color:var(--mut)}
+.note-body blockquote p{margin:6px 0}
+
+/* 表格:外框 + 可横向滚动 */
+.tw{overflow-x:auto;margin:14px 0;border-radius:12px;border:1px solid var(--line)}
+.note-body table{border-collapse:collapse;width:100%;font-size:15px;line-height:1.55}
+.note-body th{background:var(--soft);text-align:left;font-weight:800}
+.note-body th,.note-body td{padding:9px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+.note-body tr:last-child td{border-bottom:0}
+
+/* ⭐ 考点 / ⚠ 陷阱 / 💡 比喻 三种框 */
+.box{border-radius:14px;padding:6px 18px;margin:14px 0}
+.box.tip{background:var(--tip)}
+.box.warn{background:var(--warn)}
+.box.idea{background:var(--idea)}
+.box .tw{border-color:rgba(0,0,0,.12)}
+
+/* ---------- 圈圈题 ---------- */
+.qbar{position:sticky;top:60px;z-index:10;display:flex;justify-content:space-between;
+  align-items:center;gap:12px;padding:12px 16px;border-radius:14px;
+  background:var(--panel);font-weight:700;font-size:15px;margin-bottom:8px}
+.qscore b{color:var(--okink)}
+.q{margin:30px 0 0;padding-top:22px;border-top:1px solid var(--line)}
+.q:first-of-type{border-top:0}
+.qnum{font-size:13px;color:var(--mut);font-weight:700}
+.q h3{font-size:clamp(17px,2.4vw,20px);line-height:1.5;margin:6px 0 16px}
+.opts{display:grid;gap:10px}
+.opts button{display:flex;gap:12px;align-items:center;width:100%;min-height:54px;
+  padding:10px 14px;border:1.5px solid var(--edge);border-radius:14px;
+  background:var(--bg);color:var(--ink);font-family:inherit;font-size:16px;
+  line-height:1.45;text-align:left;cursor:pointer}
+.opts button>b{flex:none;width:32px;height:32px;border-radius:50%;
+  border:1.5px solid var(--edge);display:grid;place-items:center;font-size:14px}
+.opts button>span{flex:1}
+.opts button:disabled{cursor:default}
+.opts button:not(:disabled):hover{border-color:var(--c);background:var(--soft)}
+.opts .ok{border-color:var(--okink);background:var(--okbg);color:var(--okink)}
+.opts .no{border-color:var(--noink);background:var(--nobg);color:var(--noink)}
+.opts .ok>b,.opts .no>b{border-color:currentColor}
+.fb{margin-top:14px;padding:14px 18px;border-radius:14px;background:var(--panel)}
+.fb p{margin:4px 0}
+.fb .h{font-weight:800}
+.fb-ok{background:var(--okbg);color:var(--okink)}
+.fb-no{background:var(--nobg);color:var(--noink)}
+
+/* ---------- CTA ---------- */
+.cta{margin:48px 0 0;padding:28px 24px;border-radius:var(--r);
+  background:var(--soft);border:1px solid var(--line);text-align:center}
+.cta h3{font-size:22px}
+.cta p{color:var(--mut);margin:10px 0}
+.cta-price{font-size:22px!important;font-weight:800;color:var(--blue)!important;margin:14px 0!important}
+.cta-sub{font-size:14px;margin-top:14px!important}
+
+/* ---------- 一般页面 ---------- */
+.page{padding:40px 0 60px}
+.page h1{font-size:clamp(26px,4vw,36px);margin-bottom:1em}
+.page p{margin:1em 0}
+.page ul{padding-left:1.4em}
+.page blockquote{margin:1.4em 0;padding:12px 18px;border-left:4px solid var(--blue);
+  background:var(--soft);border-radius:0 12px 12px 0}
+
+/* ---------- footer ---------- */
+footer{background:var(--deep);color:#fff;padding:clamp(40px,6vw,72px) 0 36px;margin-top:60px}
+footer .in{max-width:1000px;margin:0 auto;padding:0 max(5vw,16px)}
+footer .lab{color:var(--sun)}
+footer .about{font-size:17px;max-width:62ch;opacity:.92;margin-top:6px}
+.groups{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:26px;margin-top:32px}
+.gt{font-size:15px;font-weight:700;opacity:.7;margin-bottom:12px}
+.links{display:flex;flex-direction:column;gap:10px}
+.lk{display:flex;align-items:center;gap:12px;min-height:52px;padding:10px 16px;
+  border-radius:14px;background:rgba(255,255,255,.08);text-decoration:none;transition:background .15s}
+.lk:hover{background:rgba(255,255,255,.16)}
+.lk .ic{flex:none;width:32px;height:32px;border-radius:10px}
+.lk b{display:block;font-size:15px}
+.lk small{display:block;font-size:13px;opacity:.7;line-height:1.3}
+.ig{background:linear-gradient(135deg,#feda75,#d62976 55%,#4f5bd5)}
+.tg{background:#29a9eb}
+.vp{background:var(--sun)}
+.dis{font-size:13px;opacity:.65;max-width:70ch;margin-top:36px;padding-top:22px;
+  border-top:1px solid rgba(255,255,255,.15)}
+
+/* ---------- CTA 步骤 ---------- */
+.cta{text-align:left}
+.cta h3{text-align:center}
+.cta>p{text-align:center}
+.steps{counter-reset:s;list-style:none;margin:20px auto;padding:0;max-width:40ch}
+.steps li{counter-increment:s;position:relative;padding:8px 0 8px 40px;color:var(--ink)}
+.steps li::before{content:counter(s);position:absolute;left:0;top:9px;width:26px;height:26px;
+  border-radius:50%;background:var(--blue);color:#fff;font-size:14px;font-weight:800;
+  display:grid;place-items:center}
+.price-inline{background:var(--sun);color:var(--sunink);border-radius:999px;
+  padding:1px 10px;font-weight:800;font-size:14px}
+.cta .btn{display:flex;max-width:40ch;margin:0 auto}
+.cta-sub{text-align:center}
+.plan .howto{font-size:14px;opacity:.9;margin-top:16px;line-height:1.6}
+.lk-static{cursor:default}
+.lk-static:hover{background:rgba(255,255,255,.08)}
+
+/* ---------- 进度条 ---------- */
+.pbar{display:block;height:8px;border-radius:99px;
+  background:var(--track,light-dark(rgba(120,125,150,.24),rgba(255,255,255,.18)));overflow:hidden}
+.pbar i{display:block;height:100%;border-radius:99px;background:var(--fill,var(--blue));transition:width .3s}
+.sub .prog{padding:0 20px 18px;font-size:14px;font-weight:700}
+.sub .prog div{display:flex;justify-content:space-between;gap:12px;margin:10px 0 4px}
+.sub .prog div:first-child{margin-top:0}
+.sub .top .en{font-size:20px;font-weight:800}
+.sub .top .zh{font-size:15px;opacity:.92}
+
+/* ---------- 读完标记 ---------- */
+.endread{margin:36px 0 0;padding:20px 22px;border-radius:var(--r);background:var(--soft)}
+.endread p{margin:0 0 14px;font-weight:700}
+.acts{display:flex;flex-wrap:wrap;gap:10px}
+.btn-line{background:none;color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--edge)}
+.btn-c{background:var(--c);color:#fff}
+
+/* ---------- 方案卡补充 ---------- */
+.btn-blue{background:var(--blue);color:#fff}
+.plan .acts{margin-top:22px;display:flex;flex-wrap:wrap;gap:10px}
+.plan .acts .btn{min-height:46px;padding:0 20px;font-size:15px}
+.plan .price .big{font-size:26px;font-weight:800;opacity:1}
+.plan.hi .price{opacity:1}
+.cta-vip{background:var(--tip);color:var(--ink);border-radius:12px;
+  padding:10px 16px;margin:14px auto!important;max-width:46ch;font-size:15px}

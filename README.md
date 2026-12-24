@@ -1,72 +1,103 @@
-# 冲刺 SPM 2026 By Vv — 笔记预览站
+# 冲刺 F3 2027 — 笔记预览站
 
-Jekyll + GitHub Pages。公开预览站,完整版 PDF 走 VIP Telegram 群。
+Jekyll + GitHub Pages。免费预览:每科每个 Tingkatan 的 Bab 1、Bab 2,
+笔记 + 圈圈题完整;其余章节和简答题走 VIP Telegram 群。
 
-## 上线步骤
+网址:https://vv0611.github.io/f123NotesPreview-Vv/
 
-1. GitHub 开一个新 repo(public)
-2. 把这个文件夹里**所有东西**丢进去(包括 `_` 开头的文件夹)
-3. `git push`
-4. repo → **Settings → Pages** → Source 选 `Deploy from a branch` → branch `main` / 资料夹 `/ (root)`
-5. 等 1-2 分钟 → 网址是 `https://<你的username>.github.io/<repo名>/`
+## 上传时最重要的一件事
 
-> 想要网址是 `https://<username>.github.io/`(没有后面那截),repo 名字就要取
-> `<你的username>.github.io`。
+⚠ **拖「文件夹」进去,不要进到文件夹里面拖文件。**
+上次就是进到里面拖,结果 GitHub 把所有文件堆在最外层,build 直接失败。
 
-## 上线前一定要改
+解压后打开 `f3site`,**全选里面的东西**(5 个文件夹 + 几个散档),一次拖进
+GitHub 的 **Add file → Upload files**。
 
-| 档案 | 改什么 |
+传完 repo 最外层应该看到:
+`_data/` `_includes/` `_layouts/` `_notes/` `assets/`
+`_config.yml` `index.md` `notes.md` `about.md` `Gemfile` `README.md` `.gitignore`
+
+## 上线前要改
+
+`_config.yml` 里这四个:
+
+`_config.yml` 里的价钱与链接,全部已填:
+
+| 栏位 | 值 |
 |---|---|
-| `_config.yml` | `telegram_free` / `telegram_vip` / `instagram` / `vip_price` |
-| `about.md` | 自我介绍 |
-| `_data/subjects.yml` | 科目清单(删掉不教的科) |
+| `telegram_free` | https://t.me/F3ExamMlyByVV/1 |
+| `register_url` | https://f123notes-vv.netlify.app |
+| `free_deadline` | 2027 年 1 月 10 日 |
+| `price_standard` | RM9.90(之后注册要解锁普通版) |
+| `price_vip` | RM29.90 |
+| `vip_until` | 用到考完 Form 3 大考 |
+| `vip_upgrade` | 之后付费升级 SPM 群 VIP,可折扣 RM5.90 |
 
-⚠ 如果 repo 名字**不是** `<username>.github.io`,`_config.yml` 要多加一行:
+⚠ 改价钱只要动 `_config.yml` 这几行,首页方案卡和每页底部 CTA 会一起更新。
 
-```yaml
-baseurl: "/你的repo名"
-```
+## 加一章笔记
 
-不加的话 CSS 会整个跑掉。
+1. `_notes/` 新增 `<科目>-t<几年级>-bab<第几章>.md`,例如 `science-t1-bab1.md`
+2. `_data/mcq/` 放同名的 `.json`,内容是圈圈题阵列
 
-## 加一篇新笔记
-
-在 `_notes/` 新增一个 `.md`,开头的 front matter 这样写:
+front matter:
 
 ```markdown
 ---
-title: "Bab 3 — 标题"
-subject: sejarah      # 要对上 _data/subjects.yml 里的 id
-chapter: 3
-preview: true         # true = 预览版(页尾自动出现 CTA)
-                      # false = 完整版
+title: "Bab 1 标题"
+subject: science        # 对上 _data/subjects.yml 的 id
+form: 1                 # Tingkatan 1 / 2 / 3
+chapter: 1
+mcq: science-t1-bab1    # 对上 _data/mcq/ 的档名(不含 .json)
+preview: true
 ---
 
-内容从这里开始写...
+{% raw %}
+笔记内容写这里...
+{% endraw %}
 ```
 
-存档 → push → 网站自动更新。首页和笔记列表会自己加上去,不用手动改链接。
+⚠ `{% raw %}` 和 `{% endraw %}` 一定要留着。笔记里如果出现 `{{` 或 `{%`,
+没包起来 Jekyll 会当成指令,build 就挂了。
+
+圈圈题 JSON 格式(一题一个物件):
+
+```json
+[
+  {
+    "s": "1.1",
+    "q": "题目?",
+    "o": ["选项A", "选项B", "选项C", "选项D"],
+    "a": 2,
+    "zh": "华语解释"
+  }
+]
+```
+
+`a` 是正确答案的位置,**从 0 开始算**(0=A, 1=B, 2=C, 3=D)。
+
+## 进度条
+
+`assets/progress.js` 用浏览器 localStorage 记每个访客自己的进度:
+读完笔记占 1/3,圈圈题占 2/3(答几题算几题)。
+
+⚠ 这是**存在访客自己的浏览器**里的,换电脑、清快取就没了。
+要跨装置同步就得有登入 —— 那是 Netlify + Supabase 那版的事,这个免费预览站不做。
 
 ## 文件结构
 
 ```
-_config.yml          网站设定
-_data/subjects.yml   科目清单
-_layouts/note.html   笔记页模板
-_includes/cta.html   CTA 区块(改一次,全站生效)
-_notes/              笔记放这里 ← 平常只动这个
-assets/css/style.scss  样式
-index.md             首页
-notes.md             全部笔记列表
-about.md             关于
+_config.yml           网站设定
+_data/subjects.yml    5 科清单 + 配色
+_data/mcq/*.json      每章的圈圈题
+_includes/            nav、footer、CTA 等共用零件
+_layouts/             default、page、note 三个模板
+_notes/*.md           笔记内容 ← 平常只动这里和 _data/mcq/
+assets/main.css       全站样式
+assets/quiz.js        圈圈题互动
+assets/notes.js       把 ⭐⚠💡 段落变成彩色框、表格加外框
+assets/progress.js    进度条(localStorage)
+index.md              首页
+notes.md              科目笔记列表
+about.md              关于
 ```
-
-## 本地预览(选做)
-
-```bash
-bundle install
-bundle exec jekyll serve
-# 打开 http://localhost:4000
-```
-
-装 Ruby 很花时间。建议先直接 push 上 GitHub 看效果,熟了再搞 local。

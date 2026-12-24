@@ -1,46 +1,45 @@
 ---
 layout: default
-title: 全部笔记
+title: 科目笔记
 permalink: /notes/
 ---
 
-# 全部笔记
+<div class="band band-plain">
+  <div class="in"><div><h1>科目笔记</h1><p>免费预览 · 每个 Tingkatan 的 Bab 1、Bab 2</p></div></div>
+</div>
+
+<main class="wrap">
 
 {%- for subj in site.data.subjects %}
-{%- assign items = site.notes | where: "subject", subj.id %}
-{%- if items.size > 0 %}
+{%- assign items = site.notes | where: "subject", subj.id | sort: "chapter" %}
 
-<h2 id="{{ subj.id }}">{{ subj.emoji }} {{ subj.name }} <small>{{ subj.name_zh }}</small></h2>
+<section class="subject-block" style="--c: {{ subj.color }}; --cd: {{ subj.dark }}" id="{{ subj.id }}">
+  <h2><span class="dot"></span>{{ subj.name }} <small>{{ subj.name_zh }}</small></h2>
 
-{%- assign my_notes = items | where: "kind", "note" | sort: "chapter" %}
-{%- if my_notes.size > 0 %}
-<h3 class="kind-heading">📖 笔记</h3>
-<ul class="note-list">
-{%- for note in my_notes %}
-  <li>
-    <a href="{{ note.url | relative_url }}">{{ note.title }}</a>
-    {%- if note.preview %}<span class="tag tag-free">预览</span>
-    {%- else %}<span class="tag tag-vip">完整</span>{%- endif %}
-  </li>
-{%- endfor %}
-</ul>
-{%- endif %}
-
-{%- assign my_ex = items | where: "kind", "exercise" | sort: "chapter" %}
-{%- if my_ex.size > 0 %}
-<h3 class="kind-heading">✍️ 练习</h3>
-<ul class="note-list">
-{%- for ex in my_ex %}
-  <li>
-    <a href="{{ ex.url | relative_url }}">{{ ex.title }}</a>
-    {%- if ex.preview %}<span class="tag tag-free">预览</span>
-    {%- else %}<span class="tag tag-vip">完整</span>{%- endif %}
-  </li>
-{%- endfor %}
-</ul>
-{%- endif %}
-
-{%- endif %}
+  {%- if items.size > 0 %}
+    {%- for f in (1..3) %}
+    {%- assign forms = items | where: "form", f %}
+    {%- if forms.size > 0 %}
+  <h3 class="tingkatan">Tingkatan {{ f }}</h3>
+  <ul class="chapters">
+    {%- for note in forms %}
+    {%- assign m = site.data.mcq[note.mcq] | size %}
+    <li>
+      <a href="{{ note.url | relative_url }}">
+        <span class="ct">{{ note.title }}</span>
+        <span class="cm">{{ m }} 道圈圈题</span>
+      </a>
+    </li>
+    {%- endfor %}
+  </ul>
+    {%- endif %}
+    {%- endfor %}
+  {%- else %}
+  <p class="soon">准备中 —— 笔记整理好会放上来。</p>
+  {%- endif %}
+</section>
 {%- endfor %}
 
 {% include cta.html %}
+
+</main>

@@ -1,37 +1,36 @@
 baseurl: "/f123NotesPreview-Vv"
 
 # ============================================
-#  网站基本设定 — 改这里就好
+#  网站设定 — 改这里就好
 # ============================================
-title: 冲刺 F3 2027 · By Vivian
-tagline: Form 3 学习矩阵笔记站 · 免费预览
+title: 冲刺 F3 2027
+brand_sub: By Vivian
+tagline: Form 3 全国统一评估 · 笔记 · 重点 · 考前冲刺
 description: >-
-  2027 年起中三生要考 Malaysia Learning Matrix,共五科。
-  这里整理每一科、每一章的重点笔记。
-author: Vivian
+  2027 年起中三生要考由马来西亚考试局中央统一管理的 Malaysia Learning Matrix,共五科。
+  这里整理每一科、每一章的重点笔记,免费看。
+notice: 官方考试格式与日期尚未公布,本站内容会随教育部公告持续更新。
 
 # 你的链接(⚠ 全部要换成自己的)
-telegram_free: https://t.me/REPLACE_ME
-telegram_vip: https://t.me/REPLACE_ME
+telegram_free: https://t.me/F3ExamMlyByVV/1
 instagram: https://instagram.com/vivianstudysmart
-vip_price: RM XX
+register_url: https://f123notes-vv.netlify.app
 
-# ============================================
-#  Theme
-# ============================================
-theme: minima
+# 价钱与方案
+free_deadline: 2027 年 1 月 10 日
+price_standard: RM9.90
+price_vip: RM29.90
+vip_until: 用到考完 Form 3 大考
+vip_upgrade: 之后付费升级 SPM 群 VIP,可折扣 RM5.90
+
 lang: zh-Hans
 
-minima:
-  skin: classic
+markdown: kramdown
+kramdown:
+  input: GFM
+  hard_wrap: false
+  syntax_highlighter: rouge
 
-header_pages:
-  - notes.md
-  - about.md
-
-# ============================================
-#  Collections — 笔记放 _notes/ 文件夹
-# ============================================
 collections:
   notes:
     output: true
@@ -43,13 +42,10 @@ defaults:
       type: notes
     values:
       layout: note
-      kind: note        # 没写 kind 的话预设当「笔记」
 
-# ============================================
-plugins:
-  - jekyll-feed
-  - jekyll-seo-tag
 
 exclude:
   - README.md
   - Gemfile
+  - Gemfile.lock
+  - vendor
