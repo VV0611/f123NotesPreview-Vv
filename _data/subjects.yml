@@ -1,48 +1,34 @@
 # ============================================
-#  科目清单 — 加科目/改名字只要改这里
+#  科目清单 — Form 3 学习矩阵 5 科
 #  id 要跟笔记 front matter 的 subject 对上
+#  color 对应「冲刺 F3 2027」那个站的配色
 # ============================================
 - id: bm
   name: Bahasa Melayu
   name_zh: 国文
   emoji: 🇲🇾
+  color: "#e0434b"
 
 - id: bi
   name: English
   name_zh: 英文
   emoji: 📘
-
-- id: sejarah
-  name: Sejarah
-  name_zh: 历史
-  emoji: 📜
+  color: "#2f7de1"
 
 - id: matematik
   name: Mathematics
   name_zh: 数学
   emoji: 🔢
+  color: "#7a55e0"
 
-- id: addmaths
-  name: Additional Mathematics
-  name_zh: 高数
-  emoji: 📐
+- id: science
+  name: Science
+  name_zh: 科学
+  emoji: 🔬
+  color: "#1f9e6e"
 
-- id: physics
-  name: Physics
-  name_zh: 物理
-  emoji: ⚛️
-
-- id: chemistry
-  name: Chemistry
-  name_zh: 化学
-  emoji: 🧪
-
-- id: biology
-  name: Biology
-  name_zh: 生物
-  emoji: 🧬
-
-- id: chinese
-  name: Bahasa Cina
-  name_zh: 华文
-  emoji: 🀄
+- id: sejarah
+  name: Sejarah
+  name_zh: 历史
+  emoji: 📜
+  color: "#e08a2b"
