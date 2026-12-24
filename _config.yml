@@ -1,13 +1,14 @@
 baseurl: "/f123NotesPreview-Vv"
+
 # ============================================
 #  网站基本设定 — 改这里就好
 # ============================================
-title: 冲刺 SPM 2026 By Vv
-tagline: SPM 温习笔记 · 免费预览
+title: 冲刺 F3 2027 · By Vivian
+tagline: Form 3 学习矩阵笔记站 · 免费预览
 description: >-
-  SPM 各科温习笔记,重点整理 + 考点提示。
-  完整版 PDF 在 VIP Telegram 群。
-author: Vv
+  2027 年起中三生要考 Malaysia Learning Matrix,共五科。
+  这里整理每一科、每一章的重点笔记。
+author: Vivian
 
 # 你的链接(⚠ 全部要换成自己的)
 telegram_free: https://t.me/REPLACE_ME
@@ -24,7 +25,6 @@ lang: zh-Hans
 minima:
   skin: classic
 
-# 导航栏要显示的页面
 header_pages:
   - notes.md
   - about.md
@@ -37,13 +37,13 @@ collections:
     output: true
     permalink: /notes/:name/
 
-# _notes/ 里的文件自动套用 note layout,不用每篇写
 defaults:
   - scope:
       path: ""
       type: notes
     values:
       layout: note
+      kind: note        # 没写 kind 的话预设当「笔记」
 
 # ============================================
 plugins:
@@ -53,4 +53,3 @@ plugins:
 exclude:
   - README.md
   - Gemfile
-  - Gemfile.lock
