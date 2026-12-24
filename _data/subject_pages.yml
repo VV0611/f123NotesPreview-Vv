@@ -1,0 +1,18 @@
+# 每个科目页的标题与配色(照原版 bm.html / sejarah.html 的 :root)
+- id: sejarah
+  file: sejarah.html
+  h1: Sejarah 历史
+  sub: 马来文重点 + 华文解释 · 试看版
+  css: "--sj:#e08a2b;--sjd:light-dark(#b8661a,#f3a74e);--soft:light-dark(#fff4e8,#1a1f45);--on:#2a1600;--tab:#8a4708"
+
+- id: bm
+  file: bm.html
+  h1: Bahasa Melayu 国文
+  sub: 按技能分 · 马来文例句 + 华文解释 · 试看版
+  css: "--sj:#c9303a;--sjd:light-dark(#b3242e,#ff9aa1);--soft:light-dark(#fdeeee,#2b1a3f);--on:#fff;--tab:#a11d2a"
+
+- id: bi
+  file: bi.html
+  h1: English 英文
+  sub: 按技能分 · 英文例句 + 华文解释 · 试看版
+  css: "--sj:#2f7de1;--sjd:light-dark(#1f5dad,#8fc0ff);--soft:light-dark(#eaf2fd,#16264f);--on:#fff;--tab:#1f5dad"

@@ -5,44 +5,28 @@ baseurl: "/f123NotesPreview-Vv"
 # ============================================
 title: 冲刺 F3 2027
 brand_sub: By Vivian
-tagline: Form 3 全国统一评估 · 笔记 · 重点 · 考前冲刺
 description: >-
   2027 年起中三生要考由马来西亚考试局中央统一管理的 Malaysia Learning Matrix,共五科。
   这里整理每一科、每一章的重点笔记,免费看。
 notice: 官方考试格式与日期尚未公布,本站内容会随教育部公告持续更新。
 
-# 你的链接(⚠ 全部要换成自己的)
+# 链接
 telegram_free: https://t.me/F3ExamMlyByVV/1
 instagram: https://instagram.com/vivianstudysmart
 register_url: https://f123notes-vv.netlify.app
 
 # 价钱与方案
-free_deadline: 2027 年 1 月 10 日
+free_until: "2027-01-10T23:59:59+08:00"
 price_standard: RM9.90
 price_vip: RM29.90
 vip_until: 用到考完 Form 3 大考
 vip_upgrade: 之后付费升级 SPM 群 VIP,可折扣 RM5.90
 
 lang: zh-Hans
-
 markdown: kramdown
 kramdown:
   input: GFM
   hard_wrap: false
-  syntax_highlighter: rouge
-
-collections:
-  notes:
-    output: true
-    permalink: /notes/:name/
-
-defaults:
-  - scope:
-      path: ""
-      type: notes
-    values:
-      layout: note
-
 
 exclude:
   - README.md

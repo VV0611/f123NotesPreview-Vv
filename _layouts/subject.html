@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="{{ site.lang }}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{ page.h1 }} 笔记 · {{ site.title }}</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;700;800&family=Noto+Sans+SC:wght@400;600;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/app.css">
+<link rel="stylesheet" href="assets/practice.css">
+<link rel="stylesheet" href="assets/subject.css">
+<style>:root{{ "{" }}{{ page.css }}{{ "}" }}</style>
+</head>
+<body data-subject="{{ page.subject }}">
+
+<nav><div class="in">
+  <a class="home" href="index.html">冲刺 F3 <b>2027</b></a>
+  <span class="sp"></span>
+  <a class="acctbtn" href="vip.html">解锁完整版</a>
+  <button id="menu" type="button" aria-expanded="false">章节目录</button>
+</div></nav>
+
+<div class="band"><div class="in">
+  <div>
+    <h1>{{ page.h1 }}</h1>
+    <p>{{ page.sub }}</p>
+  </div>
+  <div class="over" id="over"></div>
+  <div class="tabs" role="group" aria-label="选择年级">
+    <button type="button" id="tab-t1" data-t="t1">Tingkatan 1</button>
+    <button type="button" id="tab-t2" data-t="t2">Tingkatan 2</button>
+    <button type="button" id="tab-t3" data-t="t3">Tingkatan 3</button>
+  </div>
+</div></div>
+
+<div class="layout">
+  <aside id="side"><ol id="list"></ol>
+    <p class="legend" id="legend"></p>
+  </aside>
+  <main>
+    <div class="meta" id="meta"></div>
+    <div class="modes" id="modes" role="navigation" aria-label="学习方式"></div>
+    <div class="toc" id="toc" role="navigation" aria-label="本章小节"></div>
+    <article id="doc"><p class="state">笔记加载中…</p></article>
+    <div id="prac"></div>
+    <div class="pager" id="pager"></div>
+  </main>
+</div>
+
+<script src="assets/marked.min.js"></script>
+<script src="assets/settings.js"></script>
+<script src="assets/catalog.js"></script>
+<script src="assets/app.js"></script>
+<script src="assets/practice.js"></script>
+<script src="assets/subject.js"></script>
+</body>
+</html>

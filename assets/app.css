@@ -1,0 +1,18 @@
+/* Progress bars and the account dialog, shared by every page. */
+[hidden]{display:none!important}
+.pbar{display:block;height:8px;border-radius:99px;background:var(--track,rgba(120,125,150,.24));overflow:hidden}
+.pbar i{display:block;height:100%;border-radius:99px;background:var(--fill,var(--sj));transition:width .3s}
+.acctbtn{min-height:44px;max-width:38vw;padding:0 18px;border:0;border-radius:999px;background:var(--sun);color:var(--sunink);font-size:15px;font-weight:800;font-family:inherit;cursor:pointer;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+dialog.acct{width:min(420px,calc(100vw - 32px));border:0;border-radius:18px;padding:26px 24px 18px;background:light-dark(#fff,#18235a);color:var(--ink);font:inherit}
+dialog.acct::backdrop{background:rgba(8,12,40,.55)}
+.acct h2{margin:0 0 6px;font-size:24px;line-height:1.2}
+.acct p{margin:0 0 14px;color:var(--mut);font-size:15px;line-height:1.6;overflow-wrap:anywhere}
+.acct label{display:block;margin:12px 0 4px;font-weight:700;font-size:15px}
+.acct input{width:100%;min-height:48px;padding:0 14px;border:1.5px solid light-dark(#8b91ab,#6c78b8);border-radius:12px;background:light-dark(#fff,#0b1233);color:inherit;font-size:16px;font-family:inherit}
+.acct .b1,.acct .b2{width:100%;min-height:48px;margin-top:16px;border:0;border-radius:999px;font-size:16px;font-weight:800;font-family:inherit;cursor:pointer;background:#2747d6;color:#fff}
+.acct .b2{background:none;color:inherit;box-shadow:inset 0 0 0 1.5px currentColor;margin:4px 0}
+.acct .b1:disabled{opacity:.6}
+.acct .alt{display:flex;flex-wrap:wrap;justify-content:space-between;margin-top:8px}
+.acct .alt button{min-height:44px;padding:0;border:0;background:none;color:inherit;font-size:15px;font-weight:600;font-family:inherit;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.acct .x{float:right;width:44px;height:44px;margin:-14px -12px 0 0;border:0;background:none;color:inherit;font-size:28px;line-height:1;cursor:pointer}
+.acct .note{margin:10px 0 0;min-height:1.6em;color:var(--ink);font-weight:600}
