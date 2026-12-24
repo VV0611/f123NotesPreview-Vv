@@ -13,7 +13,8 @@ layout: default
   <h1 class="note-title">{{ page.title }}</h1>
 
   <p class="note-meta">
-    {%- if page.chapter %}Bab {{ page.chapter }}{%- endif -%}
+    {%- if page.kind == "exercise" %}✍️ 练习{%- else %}📖 笔记{%- endif -%}
+    {%- if page.chapter %} · Bab {{ page.chapter }}{%- endif -%}
     {%- if page.preview %} · <span class="tag tag-free">免费预览</span>
     {%- else %} · <span class="tag tag-vip">VIP 完整版</span>{%- endif -%}
   </p>
