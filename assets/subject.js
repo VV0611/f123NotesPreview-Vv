@@ -72,11 +72,11 @@ function decorate(doc){
   $('toc').innerHTML=hs.map((h,i)=>`<a href="#${esc(location.hash.slice(1))}" data-s="s${i+1}">${esc(h.textContent.replace(/（.*$/,'').replace(/\s+[\u4e00-\u9fff].*$/,'').slice(0,28))}</a>`).join('');
 }
 const LOCK={
-  paid:['解锁普通版就能看','普通版 RM9.90,可以用到你考完 Form 3 大考,包括五科全部章节的笔记、圈圈题和 final 圈圈题考卷。'+FREE_UNTIL_TEXT+'或之前注册的账号才是免费的。'],
+  paid:['解锁普通版就能看','普通版 RM9.90,可以用到你考完 Form 3 大考,包括五科全部章节的笔记、圈圈题和 final 圈圈题考卷。'+FREE_TEXT+'注册的账号才是免费的。'],
   vip:['简答题是 VIP 内容','VIP RM29.90,可以用到你考完 Form 3 大考。每章的简答题写完马上对参考答案和解释,另外还有浓缩笔记、模拟考卷、完整 PDF 和每周小考。'],
   format:['Final 写作考卷 · 等待教育局公布格式','考试局还没公布 MPT G3 写作卷的作答格式。格式一公布,我会照真实考卷的题型和分数做一份完整的写作考卷,附参考答案和评分重点。完整考卷和参考答案是 VIP 内容。']
 };
-const lockBox=k=>`<div class="lockbox"><h2>${LOCK[k][0]}</h2><p>${LOCK[k][1]}</p><div class="acts"><a class="btn1" href="vip.html${k==='paid'?'#biasa':'#vip'}">${k==='paid'?'怎么解锁普通版':'看 VIP 有什么'}</a><a class="btn2" href="vip.html#free">${FREE_UNTIL_TEXT}前注册是免费的</a></div></div>`;
+const lockBox=k=>`<div class="lockbox"><h2>${LOCK[k][0]}</h2><p>${LOCK[k][1]}</p><div class="acts"><a class="btn1" href="vip.html${k==='paid'?'#biasa':'#vip'}">${k==='paid'?'怎么解锁普通版':'看 VIP 有什么'}</a><a class="btn2" href="vip.html#free">${FREE_TEXT}注册是免费的</a></div></div>`;
 const failed=(e,what)=>`<p class="state">${e.message==='404'?'这部分的内容正在准备，请晚一点再回来看。':what+'暂时打不开，请重新整理页面。'}</p>`;
 let locked=false;
 async function show(){
